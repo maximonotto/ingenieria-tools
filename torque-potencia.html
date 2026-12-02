@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de Torque, Potencia y RPM (kW, HP, CV, N·m) | IngeCalc</title>
+  <meta name="description" content="Calculá potencia, torque o RPM en tiempo real. Convierte entre kW, HP, CV, N·m, lb·ft, kgf·m, RPM y rad/s. Incluye fórmulas, constantes de conversión y ejemplo resuelto.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:title" content="Calculadora de Torque, Potencia y RPM">
+  <meta property="og:description" content="P = T · ω. Despejá potencia, torque o velocidad con unidades reales y fórmulas explicadas.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2a541'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='monospace' font-size='18' font-weight='700' fill='%231a1206'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Torque, Potencia y RPM",
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Cualquiera (navegador web)",
+    "inLanguage": "es",
+    "description": "Calcula potencia, torque o velocidad angular a partir de P = T · ω, con unidades kW, HP, CV, N·m, lb·ft, kgf·m, RPM y rad/s.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#calculadora">Saltar a la calculadora</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="IngeCalc — Inicio">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-name">Inge<span>Calc</span></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+    <nav class="tabs" aria-label="Categorías de calculadoras">
+      <a class="tab" href="index.html">Todas</a>
+      <a class="tab" href="index.html#mecanica" aria-current="page">Mecánica</a>
+      <a class="tab" href="index.html#termofluidos">Termofluidos</a>
+      <a class="tab" href="index.html#materiales">Materiales</a>
+      <a class="tab" href="index.html#conversores">Conversores</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Ruta de navegación">
+      <ol>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html#mecanica">Mecánica</a></li>
+        <li aria-current="page">Torque, Potencia y RPM</li>
+      </ol>
+    </nav>
+
+    <header class="page-head">
+      <h1>Calculadora de Torque, Potencia y RPM</h1>
+      <p class="lead">Elegí qué variable querés despejar, cargá las otras dos con la unidad que tengas a mano y el resultado se actualiza mientras escribís. Acepta coma o punto como separador decimal. HP = caballo de fuerza mecánico (745,7 W); CV = caballo de vapor métrico (735,5 W).</p>
+    </header>
+
+    <section id="calculadora" aria-label="Calculadora">
+      <div class="calc-layout">
+        <form class="panel calc-form" id="calc-form" novalidate autocomplete="off">
+          <fieldset class="segmented">
+            <legend class="field-label">¿Qué querés calcular?</legend>
+            <div class="segmented-options">
+              <label><input type="radio" name="target" value="P" checked><span>Potencia</span></label>
+              <label><input type="radio" name="target" value="T"><span>Torque</span></label>
+              <label><input type="radio" name="target" value="N"><span>Velocidad</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-key="P">
+            <label class="field-label" for="in-P">Potencia <span class="sym">P</span><span class="output-tag">Resultado</span></label>
+            <div class="field-row">
+              <input class="input" id="in-P" type="text" inputmode="decimal" spellcheck="false" placeholder="0" aria-describedby="err-P">
+              <select class="select" id="u-P" aria-label="Unidad de potencia">
+                <option value="kW" selected>kW</option>
+                <option value="HP">HP</option>
+                <option value="CV">CV</option>
+              </select>
+            </div>
+            <p class="field-msg" id="err-P" aria-live="polite"></p>
+          </div>
+
+          <div class="field" data-key="T">
+            <label class="field-label" for="in-T">Torque <span class="sym">T</span><span class="output-tag">Resultado</span></label>
+            <div class="field-row">
+              <input class="input" id="in-T" type="text" inputmode="decimal" spellcheck="false" placeholder="0" aria-describedby="err-T">
+              <select class="select" id="u-T" aria-label="Unidad de torque">
+                <option value="Nm" selected>N·m</option>
+                <option value="lbft">lb·ft</option>
+                <option value="kgfm">kgf·m</option>
+              </select>
+            </div>
+            <p class="field-msg" id="err-T" aria-live="polite"></p>
+          </div>
+
+          <div class="field" data-key="N">
+            <label class="field-label" for="in-N">Velocidad de giro <span class="sym">n, ω</span><span class="output-tag">Resultado</span></label>
+            <div class="field-row">
+              <input class="input" id="in-N" type="text" inputmode="decimal" spellcheck="false" placeholder="0" aria-describedby="err-N">
+              <select class="select" id="u-N" aria-label="Unidad de velocidad">
+                <option value="rpm" selected>RPM</option>
+                <option value="rads">rad/s</option>
+              </select>
+            </div>
+            <p class="field-msg" id="err-N" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn" id="btn-example">Cargar ejemplo</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear">Limpiar</button>
+          </div>
+        </form>
+
+        <aside class="panel result-panel" aria-label="Resultado">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="result-label" id="result-label">Potencia</p>
+            <p class="result-main" id="result-main">—</p>
+            <p class="result-sub" id="result-sub">Completá los dos valores de entrada.</p>
+          </div>
+          <div class="result-block">
+            <h3>Equivalencias</h3>
+            <dl class="equiv" id="equiv"></dl>
+          </div>
+          <div class="result-block">
+            <h3>Desarrollo</h3>
+            <pre class="steps" id="steps">—</pre>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <article class="doc">
+      <section id="formulas">
+        <h2>Fórmulas utilizadas</h2>
+        <p>La potencia mecánica en un eje que gira es el producto del <strong>torque</strong> (par motor) por la <strong>velocidad angular</strong>. Con unidades del Sistema Internacional:</p>
+        <div class="formula">P = T · ω<small>P en vatios (W), T en newton·metro (N·m), ω en radianes por segundo (rad/s).</small></div>
+
+        <p>Como los motores se especifican en revoluciones por minuto, la velocidad angular se obtiene así:</p>
+        <div class="formula">ω = 2π · n / 60<small>n en RPM. Una vuelta completa son 2π radianes y un minuto tiene 60 segundos.</small></div>
+
+        <h3>Despejes</h3>
+        <div class="formula">T = P / ω</div>
+        <div class="formula">ω = P / T &nbsp;→&nbsp; n = 60 · P / (2π · T)</div>
+
+        <h3>Fórmulas prácticas (con la constante ya incluida)</h3>
+        <div class="formula">P [kW] = T [N·m] · n [RPM] / 9549,3<small>9549,3 = 60 000 / 2π</small></div>
+        <div class="formula">P [HP] = T [lb·ft] · n [RPM] / 5252,1<small>5252,1 = 33 000 / 2π (33 000 lb·ft/min = 1 HP)</small></div>
+        <div class="formula">P [CV] = T [kgf·m] · n [RPM] / 716,2<small>716,2 = 4500 / 2π (4500 kgf·m/min = 1 CV)</small></div>
+        <p>Un dato útil: en el sistema imperial, las curvas de torque (lb·ft) y potencia (HP) siempre se cruzan a <strong>5252 RPM</strong>, porque ahí el cociente vale exactamente 1.</p>
+      </section>
+
+      <section id="constantes">
+        <h2>Constantes de conversión</h2>
+        <p>La calculadora pasa todos los datos a unidades SI (W, N·m, rad/s), resuelve y convierte el resultado a la unidad elegida. Estos son los factores usados:</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Magnitud</th><th>Unidad</th><th>Equivalencia</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Potencia</td><td>1 kW</td><td class="num">1000 W</td></tr>
+              <tr><td>Potencia</td><td>1 HP (mecánico)</td><td class="num">745,699 872 W</td></tr>
+              <tr><td>Potencia</td><td>1 CV (métrico)</td><td class="num">735,498 75 W</td></tr>
+              <tr><td>Potencia</td><td>1 kW</td><td class="num">1,341 022 HP = 1,359 622 CV</td></tr>
+              <tr><td>Potencia</td><td>1 HP</td><td class="num">1,013 870 CV</td></tr>
+              <tr><td>Torque</td><td>1 lb·ft</td><td class="num">1,355 818 N·m</td></tr>
+              <tr><td>Torque</td><td>1 kgf·m</td><td class="num">9,806 65 N·m</td></tr>
+              <tr><td>Torque</td><td>1 N·m</td><td class="num">0,737 562 lb·ft = 0,101 972 kgf·m</td></tr>
+              <tr><td>Velocidad</td><td>1 RPM</td><td class="num">π / 30 = 0,104 720 rad/s</td></tr>
+              <tr><td>Velocidad</td><td>1 rad/s</td><td class="num">30 / π = 9,549 297 RPM</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ejemplo">
+        <h2>Ejemplo resuelto</h2>
+        <div class="example">
+          <h3>¿Qué potencia entrega un motor de 400 N·m a 3000 RPM?</h3>
+          <ol>
+            <li>Velocidad angular: <span class="mono">ω = 2π · 3000 / 60 = 314,16 rad/s</span></li>
+            <li>Potencia en SI: <span class="mono">P = 400 N·m · 314,16 rad/s = 125 664 W</span></li>
+            <li>En kW: <span class="mono">125 664 / 1000 = 125,66 kW</span></li>
+            <li>En HP: <span class="mono">125 664 / 745,70 = 168,52 HP</span></li>
+            <li>En CV: <span class="mono">125 664 / 735,50 = 170,86 CV</span></li>
+            <li>Verificación con la fórmula práctica: <span class="mono">400 · 3000 / 9549,3 = 125,66 kW</span> ✓</li>
+          </ol>
+          <p class="answer">P ≈ 125,7 kW ≈ 168,5 HP ≈ 170,9 CV</p>
+        </div>
+
+        <div class="example" style="margin-top:16px">
+          <h3>Despeje inverso: ¿qué torque tiene un motor de 150 CV a 4000 RPM?</h3>
+          <ol>
+            <li>Potencia en SI: <span class="mono">P = 150 · 735,50 = 110 325 W</span></li>
+            <li>Velocidad angular: <span class="mono">ω = 2π · 4000 / 60 = 418,88 rad/s</span></li>
+            <li>Torque: <span class="mono">T = 110 325 / 418,88 = 263,38 N·m</span></li>
+            <li>En otras unidades: <span class="mono">194,26 lb·ft = 26,86 kgf·m</span></li>
+          </ol>
+          <p class="answer">T ≈ 263,4 N·m ≈ 194,3 lb·ft ≈ 26,9 kgf·m</p>
+        </div>
+      </section>
+
+      <section id="faq" class="faq">
+        <h2>Preguntas frecuentes</h2>
+        <details>
+          <summary>¿Cuál es la diferencia entre HP y CV?</summary>
+          <p>El HP mecánico (horsepower) equivale a 745,7 W y viene del sistema imperial. El CV (caballo de vapor, o PS en alemán) es la unidad métrica y equivale a 735,5 W. Por eso un motor de 100 CV tiene unos 98,6 HP: el CV es aproximadamente un 1,4 % más chico.</p>
+        </details>
+        <details>
+          <summary>¿Por qué no puedo despejar el torque con 0 RPM?</summary>
+          <p>Porque T = P / ω y dividir por cero no tiene sentido físico: con el eje detenido no hay potencia transmitida, y el torque puede tomar cualquier valor (por ejemplo, el par de arranque). Lo mismo ocurre al despejar la velocidad con torque nulo.</p>
+        </details>
+        <details>
+          <summary>¿La potencia calculada es la potencia en la rueda?</summary>
+          <p>No necesariamente. El cálculo da la potencia en el eje donde medís el torque y la velocidad. Si usás los datos de catálogo del motor, obtenés la potencia al freno (en el cigüeñal); en la rueda será menor por las pérdidas de la transmisión.</p>
+        </details>
+        <details>
+          <summary>¿Por qué algunos manuales indican el torque en kgf·m?</summary>
+          <p>Es la unidad del antiguo sistema técnico, todavía común en manuales de taller y fichas técnicas de vehículos viejos. Para pasar a N·m se multiplica por 9,806 65.</p>
+        </details>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>IngeCalc · Los resultados son orientativos; verificá siempre los cálculos críticos con la normativa y los datos del fabricante.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Tema claro / oscuro ---------- */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function sync() {
+        var light = root.getAttribute('data-theme') === 'light';
+        btn.setAttribute('aria-pressed', String(light));
+        btn.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+        if (meta) meta.setAttribute('content', light ? '#f5f6f8' : '#0d1117');
+      }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+
+    /* ---------- Calculadora P = T · ω ---------- */
+    (function () {
+      'use strict';
+
+      // Factores para pasar cada unidad a SI (W, N·m, rad/s)
+      var FACTOR = {
+        P: { W: 1, kW: 1000, HP: 745.69987158227022, CV: 735.49875 },
+        T: { Nm: 1, lbft: 1.3558179483314004, kgfm: 9.80665 },
+        N: { rpm: Math.PI / 30, rads: 1 }
+      };
+      var LABEL = {
+        W: 'W', kW: 'kW', HP: 'HP', CV: 'CV',
+        Nm: 'N·m', lbft: 'lb·ft', kgfm: 'kgf·m',
+        rpm: 'RPM', rads: 'rad/s'
+      };
+      var EQUIV_UNITS = {
+        P: ['kW', 'HP', 'CV', 'W'],
+        T: ['Nm', 'lbft', 'kgfm'],
+        N: ['rpm', 'rads']
+      };
+      var NAME = { P: 'Potencia', T: 'Torque', N: 'Velocidad de giro' };
+      var SYMBOL = { P: 'P', T: 'T', N: 'n' };
+      var KEYS = ['P', 'T', 'N'];
+      var MAX_SI = 1e15; // límite físico razonable para evitar desbordes
+
+      var $ = function (id) { return document.getElementById(id); };
+      var el = {};
+      KEYS.forEach(function (k) {
+        el[k] = {
+          field: document.querySelector('.field[data-key="' + k + '"]'),
+          input: $('in-' + k),
+          unit: $('u-' + k),
+          msg: $('err-' + k)
+        };
+      });
+      var form = $('calc-form');
+      var out = { label: $('result-label'), main: $('result-main'), sub: $('result-sub'), equiv: $('equiv'), steps: $('steps') };
+      var target = 'P';
+
+      /* --- Lectura estricta de números --- */
+      // Acepta "1500", "1500,5", "1500.5", ",5", "1,2e3". Rechaza negativos, letras y separadores de miles.
+      var NUM_RE = /^(\d+([.,]\d*)?|[.,]\d+)([eE][+-]?\d+)?$/;
+      function parse(raw) {
+        var s = String(raw).replace(/\s+/g, '');
+        if (s === '') return { state: 'empty' };
+        if (/^[-−–]/.test(s)) return { state: 'error', msg: 'No se admiten valores negativos.' };
+        if (!NUM_RE.test(s)) return { state: 'error', msg: 'Ingresá un número válido (ej.: 1500 o 1500,5).' };
+        var v = Number(s.replace(',', '.'));
+        if (!Number.isFinite(v)) return { state: 'error', msg: 'El valor es demasiado grande.' };
+        if (v < 0) return { state: 'error', msg: 'No se admiten valores negativos.' };
+        return { state: 'ok', value: v };
+      }
+
+      /* --- Formato de números (coma decimal) --- */
+      var fmtCache = {};
+      function nf(digits, grouping) {
+        var key = digits + '|' + grouping;
+        if (!fmtCache[key]) {
+          fmtCache[key] = new Intl.NumberFormat('es-AR', { maximumFractionDigits: digits, useGrouping: grouping });
+        }
+        return fmtCache[key];
+      }
+      function fmt(v, grouping) {
+        if (grouping === undefined) grouping = true;
+        if (v === 0) return '0';
+        var a = Math.abs(v);
+        if (a >= 1e9 || a < 1e-4) return v.toExponential(4).replace('.', ',');
+        var digits = a >= 1000 ? 2 : a >= 100 ? 3 : a >= 1 ? 4 : 6;
+        return nf(digits, grouping).format(v);
+      }
+
+      /* --- Mensajes de error por campo --- */
+      function setMsg(k, text) {
+        el[k].msg.textContent = text || '';
+        el[k].field.classList.toggle('has-error', !!text);
+        el[k].input.setAttribute('aria-invalid', text ? 'true' : 'false');
+      }
+
+      function clearOutput(message) {
+        el[target].input.value = '';
+        out.main.textContent = '—';
+        out.sub.textContent = message;
+        out.equiv.innerHTML = '';
+        out.steps.textContent = '—';
+      }
+
+      /* --- Render del resultado --- */
+      function renderMain(valueSI) {
+        var u = el[target].unit.value;
+        var v = valueSI / FACTOR[target][u];
+        out.main.textContent = '';
+        var num = document.createElement('span');
+        num.textContent = fmt(v, true);
+        var unit = document.createElement('span');
+        unit.className = 'unit';
+        unit.textContent = LABEL[u];
+        out.main.appendChild(num);
+        out.main.appendChild(unit);
+        el[target].input.value = fmt(v, false); // sin separador de miles: se puede reutilizar como dato
+      }
+
+      function renderEquiv(valueSI) {
+        out.equiv.innerHTML = '';
+        EQUIV_UNITS[target].forEach(function (u) {
+          var row = document.createElement('div');
+          row.className = 'equiv-row';
+          var dt = document.createElement('dt');
+          dt.textContent = LABEL[u];
+          var dd = document.createElement('dd');
+          dd.textContent = fmt(valueSI / FACTOR[target][u], true);
+          row.appendChild(dt);
+          row.appendChild(dd);
+          out.equiv.appendChild(row);
+        });
+      }
+
+      function renderSteps(raw, Pw, Tn, w) {
+        var lines = [];
+        var nRpm = w * 30 / Math.PI;
+
+        // Conversión de los datos de entrada a SI
+        if (target !== 'P' && el.P.unit.value !== 'W') {
+          lines.push('P = ' + fmt(raw.P) + ' ' + LABEL[el.P.unit.value] + ' × ' + fmt(FACTOR.P[el.P.unit.value]) + ' = ' + fmt(Pw) + ' W');
+        }
+        if (target !== 'T' && el.T.unit.value !== 'Nm') {
+          lines.push('T = ' + fmt(raw.T) + ' ' + LABEL[el.T.unit.value] + ' × ' + fmt(FACTOR.T[el.T.unit.value]) + ' = ' + fmt(Tn) + ' N·m');
+        }
+        if (target !== 'N') {
+          if (el.N.unit.value === 'rpm') {
+            lines.push('ω = 2π · n / 60 = 2π · ' + fmt(raw.N) + ' / 60 = ' + fmt(w) + ' rad/s');
+          } else {
+            lines.push('ω = ' + fmt(w) + ' rad/s');
+          }
+        }
+
+        if (target === 'P') {
+          lines.push('P = T · ω = ' + fmt(Tn) + ' N·m × ' + fmt(w) + ' rad/s');
+          lines.push('P = ' + fmt(Pw) + ' W = ' + fmt(Pw / 1000) + ' kW');
+        } else if (target === 'T') {
+          lines.push('T = P / ω = ' + fmt(Pw) + ' W ÷ ' + fmt(w) + ' rad/s');
+          lines.push('T = ' + fmt(Tn) + ' N·m');
+        } else {
+          lines.push('ω = P / T = ' + fmt(Pw) + ' W ÷ ' + fmt(Tn) + ' N·m = ' + fmt(w) + ' rad/s');
+          lines.push('n = 60 · ω / 2π = ' + fmt(nRpm) + ' RPM');
+        }
+        out.steps.textContent = lines.join('\n');
+      }
+
+      /* --- Cálculo principal --- */
+      function compute() {
+        var si = {}, raw = {};
+        var invalid = false, missing = false;
+
+        KEYS.forEach(function (k) {
+          if (k === target) return;
+          var r = parse(el[k].input.value);
+          if (r.state === 'empty') {
+            setMsg(k, '');
+            missing = true;
+          } else if (r.state === 'error') {
+            setMsg(k, r.msg);
+            invalid = true;
+          } else {
+            var v = r.value * FACTOR[k][el[k].unit.value];
+            if (!Number.isFinite(v) || v > MAX_SI) {
+              setMsg(k, 'Valor fuera de rango.');
+              invalid = true;
+            } else {
+              setMsg(k, '');
+              raw[k] = r.value;
+              si[k] = v;
+            }
+          }
+        });
+
+        if (invalid) { clearOutput('Corregí los valores marcados para ver el resultado.'); return; }
+        if (missing) { clearOutput('Completá los dos valores de entrada.'); return; }
+
+        var Pw = si.P, Tn = si.T, w = si.N;
+
+        if (target === 'P') {
+          Pw = Tn * w;
+        } else if (target === 'T') {
+          if (w === 0) {
+            setMsg('N', 'Debe ser mayor que 0 para despejar el torque.');
+            clearOutput('No se puede dividir por una velocidad nula.');
+            return;
+          }
+          Tn = Pw / w;
+        } else {
+          if (Tn === 0) {
+            setMsg('T', 'Debe ser mayor que 0 para despejar la velocidad.');
+            clearOutput('No se puede dividir por un torque nulo.');
+            return;
+          }
+          w = Pw / Tn;
+        }
+
+        var result = target === 'P' ? Pw : target === 'T' ? Tn : w;
+        if (!Number.isFinite(result) || result < 0 || result > MAX_SI) {
+          clearOutput('El resultado queda fuera del rango calculable. Revisá los datos.');
+          return;
+        }
+
+        renderMain(result);
+        out.sub.textContent = target === 'N'
+          ? 'Equivale a ' + fmt(w * 30 / Math.PI) + ' RPM · ' + fmt(w) + ' rad/s.'
+          : 'Calculado con P = T · ω.';
+        renderEquiv(result);
+        renderSteps(raw, Pw, Tn, w);
+      }
+
+      /* --- Cambio de variable a despejar --- */
+      function setTarget(t) {
+        target = t;
+        KEYS.forEach(function (k) {
+          var isOut = k === t;
+          el[k].field.classList.toggle('is-output', isOut);
+          el[k].input.readOnly = isOut;
+          el[k].input.tabIndex = isOut ? -1 : 0;
+          if (isOut) setMsg(k, '');
+        });
+        out.label.textContent = NAME[t] + ' · ' + SYMBOL[t];
+        compute();
+      }
+
+      /* --- Eventos --- */
+      form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="target"]'), function (r) {
+        r.addEventListener('change', function () { if (r.checked) setTarget(r.value); });
+      });
+
+      KEYS.forEach(function (k) {
+        el[k].input.addEventListener('input', compute);
+        el[k].unit.addEventListener('change', compute);
+      });
+
+      $('btn-example').addEventListener('click', function () {
+        form.querySelector('input[name="target"][value="P"]').checked = true;
+        el.P.unit.value = 'kW';
+        el.T.unit.value = 'Nm';
+        el.N.unit.value = 'rpm';
+        el.T.input.value = '400';
+        el.N.input.value = '3000';
+        setTarget('P');
+      });
+
+      $('btn-clear').addEventListener('click', function () {
+        KEYS.forEach(function (k) { el[k].input.value = ''; setMsg(k, ''); });
+        compute();
+        var first = KEYS.filter(function (k) { return k !== target; })[0];
+        el[first].input.focus();
+      });
+
+      // Estado inicial: ejemplo cargado para mostrar el funcionamiento
+      el.T.input.value = '400';
+      el.N.input.value = '3000';
+      setTarget('P');
+    })();
+  </script>
+</body>
+</html>

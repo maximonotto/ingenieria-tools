@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IngeCalc — Calculadoras de ingeniería online en español</title>
+  <meta name="description" content="Calculadoras de ingeniería gratuitas en español: mecánica, termofluidos, materiales y conversores de unidades. Resultados en tiempo real con fórmulas y ejemplos resueltos.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:title" content="IngeCalc — Calculadoras de ingeniería en español">
+  <meta property="og:description" content="Torque, potencia, RPM y más. Cálculo en tiempo real con fórmulas explicadas.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2a541'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='monospace' font-size='18' font-weight='700' fill='%231a1206'%3E%E2%88%91%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="IngeCalc — Inicio">
+        <span class="brand-mark" aria-hidden="true">∑</span>
+        <span class="brand-name">Inge<span>Calc</span></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+    <nav class="tabs" aria-label="Categorías de calculadoras">
+      <button class="tab" type="button" data-cat="todas" aria-pressed="true">Todas</button>
+      <button class="tab" type="button" data-cat="mecanica" aria-pressed="false">Mecánica</button>
+      <button class="tab" type="button" data-cat="termofluidos" aria-pressed="false">Termofluidos</button>
+      <button class="tab" type="button" data-cat="materiales" aria-pressed="false">Materiales</button>
+      <button class="tab" type="button" data-cat="conversores" aria-pressed="false">Conversores</button>
+    </nav>
+  </header>
+
+  <main id="contenido" class="container">
+    <section class="hero">
+      <span class="eyebrow">Herramientas de cálculo · v0.1</span>
+      <h1>Calculadoras de ingeniería, claras y precisas</h1>
+      <p class="lead">Resultados en tiempo real con unidades reales, validación de datos y las fórmulas explicadas paso a paso. Pensadas para estudiantes, técnicos e ingenieros.</p>
+
+      <div class="search" role="search">
+        <label for="search" class="sr-only">Buscar calculadora</label>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Buscar: torque, Reynolds, presión…" autocomplete="off" spellcheck="false" aria-controls="card-grid">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <h2 class="sr-only">Calculadoras disponibles</h2>
+      <p class="result-count" id="result-count" aria-live="polite"></p>
+    </div>
+
+    <div class="card-grid" id="card-grid">
+      <!-- MECÁNICA -->
+      <a class="card" href="torque-potencia.html" data-category="mecanica"
+         data-search="torque par potencia rpm velocidad angular motor kw hp cv nm lb-ft kgf rad/s">
+        <div class="card-top">
+          <span class="card-icon" aria-hidden="true">τ</span>
+          <span class="badge badge--live">Disponible</span>
+        </div>
+        <h3>Calculadora de Torque, Potencia y RPM</h3>
+        <p>Despejá potencia, torque o velocidad de giro con kW, HP, CV, N·m, lb·ft, kgf·m, RPM y rad/s.</p>
+        <div class="card-foot"><span>Mecánica</span><span class="card-cta">Abrir →</span></div>
+      </a>
+
+      <article class="card card--soon" data-category="mecanica" aria-disabled="true"
+               data-search="relacion transmision engranajes poleas reduccion multiplicacion">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">i</span><span class="badge">Próximamente</span></div>
+        <h3>Relación de transmisión</h3>
+        <p>Engranajes, poleas y cadenas: relación, velocidad y torque de salida.</p>
+        <div class="card-foot"><span>Mecánica</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="mecanica" aria-disabled="true"
+               data-search="diametro eje torsion flexion arbol tension admisible">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">Ø</span><span class="badge">Próximamente</span></div>
+        <h3>Diámetro de ejes</h3>
+        <p>Dimensionamiento de árboles a torsión y flexión combinada.</p>
+        <div class="card-foot"><span>Mecánica</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="mecanica" aria-disabled="true"
+               data-search="bulones tornillos pernos precarga apriete par de apriete">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">M</span><span class="badge">Próximamente</span></div>
+        <h3>Par de apriete de bulones</h3>
+        <p>Torque de ajuste y precarga según métrica, clase y coeficiente de fricción.</p>
+        <div class="card-foot"><span>Mecánica</span></div>
+      </article>
+
+      <!-- TERMOFLUIDOS -->
+      <article class="card card--soon" data-category="termofluidos" aria-disabled="true"
+               data-search="numero de reynolds flujo laminar turbulento viscosidad caudal">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">Re</span><span class="badge">Próximamente</span></div>
+        <h3>Número de Reynolds</h3>
+        <p>Régimen de flujo en tuberías a partir de velocidad, diámetro y viscosidad.</p>
+        <div class="card-foot"><span>Termofluidos</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="termofluidos" aria-disabled="true"
+               data-search="perdida de carga darcy weisbach friccion tuberia caudal">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">Δp</span><span class="badge">Próximamente</span></div>
+        <h3>Pérdida de carga (Darcy-Weisbach)</h3>
+        <p>Caída de presión en cañerías con factor de fricción de Colebrook.</p>
+        <div class="card-foot"><span>Termofluidos</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="termofluidos" aria-disabled="true"
+               data-search="conduccion calor fourier transferencia termica pared aislacion">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">q</span><span class="badge">Próximamente</span></div>
+        <h3>Conducción de calor</h3>
+        <p>Flujo de calor por paredes planas y multicapa (ley de Fourier).</p>
+        <div class="card-foot"><span>Termofluidos</span></div>
+      </article>
+
+      <!-- MATERIALES -->
+      <article class="card card--soon" data-category="materiales" aria-disabled="true"
+               data-search="tension deformacion hooke modulo de elasticidad young esfuerzo">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">σ</span><span class="badge">Próximamente</span></div>
+        <h3>Tensión y deformación</h3>
+        <p>Ley de Hooke: tensión, deformación unitaria y alargamiento.</p>
+        <div class="card-foot"><span>Materiales</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="materiales" aria-disabled="true"
+               data-search="von mises tension equivalente criterio de falla fluencia">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">σv</span><span class="badge">Próximamente</span></div>
+        <h3>Tensión de Von Mises</h3>
+        <p>Tensión equivalente y coeficiente de seguridad a fluencia.</p>
+        <div class="card-foot"><span>Materiales</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="materiales" aria-disabled="true"
+               data-search="dureza brinell rockwell vickers conversion">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">HB</span><span class="badge">Próximamente</span></div>
+        <h3>Conversión de durezas</h3>
+        <p>Equivalencias aproximadas entre Brinell, Rockwell y Vickers.</p>
+        <div class="card-foot"><span>Materiales</span></div>
+      </article>
+
+      <!-- CONVERSORES -->
+      <article class="card card--soon" data-category="conversores" aria-disabled="true"
+               data-search="presion bar psi pascal kpa mpa atm kgf/cm2 mmhg">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">p</span><span class="badge">Próximamente</span></div>
+        <h3>Conversor de presión</h3>
+        <p>bar, psi, Pa, kPa, MPa, atm, kgf/cm² y mmHg.</p>
+        <div class="card-foot"><span>Conversores</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="conversores" aria-disabled="true"
+               data-search="temperatura celsius fahrenheit kelvin rankine">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">°C</span><span class="badge">Próximamente</span></div>
+        <h3>Conversor de temperatura</h3>
+        <p>°C, °F, K y °R, incluyendo diferencias de temperatura.</p>
+        <div class="card-foot"><span>Conversores</span></div>
+      </article>
+
+      <article class="card card--soon" data-category="conversores" aria-disabled="true"
+               data-search="energia joule kwh caloria btu trabajo">
+        <div class="card-top"><span class="card-icon" aria-hidden="true">E</span><span class="badge">Próximamente</span></div>
+        <h3>Conversor de energía</h3>
+        <p>J, kJ, kWh, kcal y BTU.</p>
+        <div class="card-foot"><span>Conversores</span></div>
+      </article>
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden>
+      <p>No encontramos calculadoras que coincidan con tu búsqueda.</p>
+      <button class="btn btn-ghost" type="button" id="reset-filters">Limpiar filtros</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>IngeCalc · Los resultados son orientativos; verificá siempre los cálculos críticos con la normativa y los datos del fabricante.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Tema claro / oscuro ---------- */
+    (function () {
+      var root = document.documentElement;
+      var btn = document.getElementById('theme-toggle');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      function sync() {
+        var light = root.getAttribute('data-theme') === 'light';
+        btn.setAttribute('aria-pressed', String(light));
+        btn.setAttribute('aria-label', light ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro');
+        if (meta) meta.setAttribute('content', light ? '#f5f6f8' : '#0d1117');
+      }
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+      sync();
+    })();
+
+    /* ---------- Filtro por categoría + buscador en tiempo real ---------- */
+    (function () {
+      'use strict';
+      var CATS = ['todas', 'mecanica', 'termofluidos', 'materiales', 'conversores'];
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab[data-cat]'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#card-grid .card'));
+      var search = document.getElementById('search');
+      var empty = document.getElementById('empty-state');
+      var count = document.getElementById('result-count');
+      var reset = document.getElementById('reset-filters');
+      var current = 'todas';
+
+      // Quita tildes y pasa a minúsculas para comparar ("mecánica" == "mecanica")
+      function norm(s) {
+        return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+      }
+
+      // Índice de texto precalculado por tarjeta
+      var index = cards.map(function (c) {
+        return norm((c.getAttribute('data-search') || '') + ' ' + c.textContent);
+      });
+
+      function apply() {
+        var terms = norm(search.value).trim().split(/\s+/).filter(Boolean);
+        var visible = 0;
+        cards.forEach(function (card, i) {
+          var okCat = current === 'todas' || card.getAttribute('data-category') === current;
+          var okText = terms.every(function (t) { return index[i].indexOf(t) !== -1; });
+          var show = okCat && okText;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        empty.hidden = visible > 0;
+        count.textContent = visible === 1 ? '1 calculadora' : visible + ' calculadoras';
+      }
+
+      function setCategory(cat, updateHash) {
+        if (CATS.indexOf(cat) === -1) cat = 'todas';
+        current = cat;
+        tabs.forEach(function (t) {
+          t.setAttribute('aria-pressed', String(t.getAttribute('data-cat') === cat));
+        });
+        if (updateHash) {
+          var url = cat === 'todas' ? location.pathname + location.search : '#' + cat;
+          try { history.replaceState(null, '', url); } catch (e) {}
+        }
+        apply();
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { setCategory(t.getAttribute('data-cat'), true); });
+      });
+
+      search.addEventListener('input', apply);
+      search.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { search.value = ''; apply(); }
+      });
+
+      reset.addEventListener('click', function () {
+        search.value = '';
+        setCategory('todas', true);
+        search.focus();
+      });
+
+      // Atajo de teclado: "/" enfoca el buscador
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) || '';
+        if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag) && !e.ctrlKey && !e.metaKey) {
+          e.preventDefault();
+          search.focus();
+        }
+      });
+
+      window.addEventListener('hashchange', function () {
+        setCategory(location.hash.slice(1), false);
+      });
+
+      // Permite enlazar a una categoría: index.html#mecanica
+      setCategory(location.hash.slice(1) || 'todas', false);
+    })();
+  </script>
+</body>
+</html>
